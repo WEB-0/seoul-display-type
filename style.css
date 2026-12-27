@@ -1,16 +1,16 @@
 @font-face {
   font-family: "Seoul Ripple";
-  src: url("web/SeoulRipple-Regular.woff2") format("woff2");
+  src: url("web/SeoulRipple-Regular.woff2?v=2.002-k") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "Seoul Layers";
-  src: url("web/SeoulLayers-Regular.woff2") format("woff2");
+  src: url("web/SeoulLayers-Regular.woff2?v=2.002-k") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "Seoul Pleat";
-  src: url("web/SeoulPleat-Regular.woff2") format("woff2");
+  src: url("web/SeoulPleat-Regular.woff2?v=2.002-k") format("woff2");
   font-display: swap;
 }
 

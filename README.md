@@ -2,7 +2,7 @@
 
 **제작자** KIMKAHYEON
 
-**[웹에서 바로 비교하기](https://web-0.github.io/seoul-display-type/)** · **[세 글꼴 한 번에 다운로드](https://github.com/WEB-0/seoul-display-type/releases/download/v2.001-beta.2/Seoul-Display-2.001-beta.2.zip)** · [릴리스 안내](https://github.com/WEB-0/seoul-display-type/releases/tag/v2.001-beta.2) · [이용 조건](OFL.txt)
+**[웹에서 바로 비교하기](https://web-0.github.io/seoul-display-type/)** · **[세 글꼴 한 번에 다운로드](https://github.com/WEB-0/seoul-display-type/releases/download/v2.002-beta.3/Seoul-Display-2.002-beta.3.zip)** · [릴리스 안내](https://github.com/WEB-0/seoul-display-type/releases/tag/v2.002-beta.3) · [이용 조건](OFL.txt)
 
 **서울물결 · 서울겹선 · 서울접힘**은 현대 한글 11,172자를 지원하는 제목용 글꼴입니다. 한글의 자음과 모음을 받침과 모음 방향에 맞춰 조합하고, 같은 골격에 각기 다른 방식으로 움직임을 더했습니다. 독립 제작한 글꼴로 서울시와 공식 제휴 관계가 없습니다.
 
@@ -20,7 +20,7 @@
 
 1. 오프라인에서 비교하려면 위 ZIP을 내려받아 압축을 풀고 `index.html`을 브라우저로 여세요. 글꼴 설치 없이 문구와 크기를 바꾸며 비교할 수 있습니다. 같은 폴더에 `web`과 `fonts`를 유지하세요.
 2. 데스크톱에서는 `fonts`의 OTF 파일을 설치하고 작업 앱을 다시 여세요. 앱에 따라 한글 또는 영문 이름으로 표시됩니다. 이전 버전이 설치되어 있다면 먼저 비활성화하세요.
-3. 세 글꼴 모두 Regular 한 굵기입니다. 화면에서 물결과 접힘은 96px, 겹선은 160px 전후부터 시험해 보세요. 얇은 선은 이미지 축소나 인쇄 과정에서 합쳐질 수 있습니다.
+3. 세 글꼴 모두 Regular 한 굵기입니다. 화면에서 84~120px로 먼저 시험해 보세요. 얇은 선은 이미지 축소나 인쇄 과정에서 합쳐질 수 있습니다.
 
 ## 지원 범위
 
@@ -45,7 +45,9 @@ h1 { font-family: "Seoul Ripple", sans-serif; font-weight: 400; }
 
 ## 버전과 피드백
 
-**2.001 Beta 2**에서 세 글꼴에 제작자 이름을 넣었습니다. 2.000 버전과 글자 모양, 자간, 지원 문자는 같습니다. 32px와 100px에서 모든 현대 한글 음절을 렌더링하고, 완성형과 분해형 입력의 조합 결과를 비교했습니다. macOS Core Text와 Chrome에서 예문을 확인했습니다. 모든 음절을 사람이 개별 교정하지는 않았으며 Windows와 편집 앱별 호환성은 추가 검토가 필요합니다. 문제가 있는 글자, 사용 앱과 버전, 글자 크기, 개인정보를 지운 화면 예시를 [이슈](https://github.com/WEB-0/seoul-display-type/issues)에 남겨 주세요.
+**2.002 Beta 3**에서 서울접힘은 한글의 세로를 10% 줄이고 가로 골격을 4% 넓혔습니다. 서울겹선은 자모의 크기에 맞춰 두 선의 간격을 넓혔습니다. 두 글꼴 모두 영문과 숫자도 함께 다듬었습니다. 서울물결의 윤곽은 그대로입니다.
+
+32px와 100px에서 모든 현대 한글 음절을 렌더링하고, 완성형과 분해형 입력의 조합 결과를 비교했습니다. macOS Core Text와 Chrome에서 예문을 확인했습니다. 모든 음절을 사람이 개별 교정하지는 않았으며 Windows와 편집 앱별 호환성은 추가 검토가 필요합니다. 문제가 있는 글자, 사용 앱과 버전, 글자 크기, 개인정보를 지운 화면 예시를 [이슈](https://github.com/WEB-0/seoul-display-type/issues)에 남겨 주세요.
 
 글꼴 이름과 표현 방향은 KIMKAHYEON이 정했습니다. 글자 윤곽과 제작 코드에 생성형 AI를 활용했습니다. 한글은 자모부터 설계했고, 영문은 이 프로젝트의 초기 시안에서 가져왔습니다. 서울물결은 간판 사진의 물결 표현에서 착안했습니다. 참고 사진과 간판의 상호·로고는 배포물에 포함하지 않았습니다. 제작 과정은 [제작 기록](FONTLOG.txt)과 [빌드 안내](src/BUILD.md)에 정리했습니다.
 

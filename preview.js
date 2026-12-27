@@ -13,7 +13,7 @@ const examples = [
   "을지로의 새벽", "반으로 접힌 달", "Seoul 2026", "안녕, 서울!", "가나다라마바사"
 ];
 
-// Shared character map of the three 2.001 web fonts.
+// Shared character map of the three 2.002 web fonts.
 const supported = /^[\u0020-\u007e\u00a0£¥©®·×÷\u1100-\u1112\u115f-\u1175\u11a8-\u11c2–—‘’“”•‥…※₩€™←-↓−■□▲△▼▽○●★☆♡♥\u3000-。\u3008-\u3011〜ㄱ-\u3164ㆍ가-힣～￦]$/u;
 let example = 0;
 let automaticSize = true;

@@ -5,7 +5,7 @@
 from hangul import *
 from types import SimpleNamespace
 ZERO=SimpleNamespace(defaultWidthX=0,nominalWidthX=0)
-from effects import encode
+from effects import encode, design_component
 from fontTools.fontBuilder import FontBuilder
 from fontTools.misc.psCharStrings import T2CharString, calcSubrBias
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -15,7 +15,7 @@ import sys,json,time,argparse,os
 
 ROOT=Path(__file__).resolve().parent
 CREATOR = 'KIMKAHYEON'
-VERSION = '2.001'
+VERSION = '2.002'
 FACES={'Ripple':'서울물결','Layers':'서울겹선','Pleat':'서울접힘'}
 def build(style,out,notice=None):
     t0=time.time()
@@ -29,7 +29,7 @@ def build(style,out,notice=None):
     keys=list(dict.fromkeys(k for items in entries.values() for k in items))
     subrs=[];table={}
     for key in keys:
-        path=component(key) if len(key)>1 else punctuation(key[0])
+        path=design_component(style,key) if len(key)>1 else punctuation(key[0])
         start,end,prog=encode(style,path)
         tmp=T2CharString(private=ZERO,program=[*start,'rmoveto',*prog,'endchar'])
         bounds=intRect(tmp.calcBounds(None))
@@ -61,7 +61,7 @@ def build(style,out,notice=None):
     fb.setupHorizontalHeader(ascent=1040,descent=-328,lineGap=0,
         advanceWidthMax=max(a for a,b in hmtx.values()),minLeftSideBearing=min(a for w,a in hmtx.values()),
         minRightSideBearing=min(hmtx[k][0]-b[2] for k,b in bb.items()),xMaxExtent=max(b[2] for b in bb.values()))
-    nt=dict(familyName=family,styleName='Regular',uniqueFontIdentifier=VERSION+';NONE;'+ps,fullName=family+' Regular',psName=ps,version=f'Version {VERSION}; Beta 2',typographicFamily=family,typographicSubfamily='Regular',description='Korean and Latin display type. All 11,172 modern Hangul syllables and modern jamo.')
+    nt=dict(familyName=family,styleName='Regular',uniqueFontIdentifier=VERSION+';NONE;'+ps,fullName=family+' Regular',psName=ps,version=f'Version {VERSION}; Beta 3',typographicFamily=family,typographicSubfamily='Regular',description='Korean and Latin display type. All 11,172 modern Hangul syllables and modern jamo.')
     if notice:
         nt.update(copyright=notice+' | Designed by '+CREATOR,
                   manufacturer=CREATOR, designer=CREATOR,

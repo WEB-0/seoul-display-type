@@ -2,7 +2,7 @@
 # 글꼴 제작자 KIMKAHYEON
 # SPDX-License-Identifier: OFL-1.1
 from math import pi,sin,cos,ceil,hypot
-from hangul import po,rect,shift,TOP
+from hangul import po,rect,shift,ADV,TOP,component
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.recordingPen import RecordingPen
@@ -47,34 +47,72 @@ def wave_path(p):
         current=end
         if close:out.close()
     return [out]
+
+def design_component(style, key):
+    if style == 'Ripple':
+        return component(key)
+    c,x,y,w,h,t,s,form=key
+    if form=='side' and h>710:
+        if c=='ㅇ':
+            # Narrow vowel combinations get a rounder, optically centred ieung.
+            height=min(h, w*1.38)
+            y+=(h-height)*.50;h=height
+            x-=11;w+=13
+        elif c in 'ㅁㅂㄹㄷㅌㄸㅃ' and w<500:
+            h*=.93;y+=26
+    # Angled shoulders alongside left-facing ㅓ/ㅕ/ㅔ/ㅖ need room for two layers.
+    if style=='Layers' and form=='side' and c in 'ㅅㅈㅊ' and x in (28, -14):
+        w-=29
+    if style=='Pleat':
+        s*=1.06
+    return component((c,x,y,w,h,t,s,form))
+
 def layers(p):
     # Pull both sides in before stacking, including inside the counters.
     edge=po.Path();edge.addPath(p)
-    edge.stroke(18,po.LineCap.BUTT_CAP,po.LineJoin.MITER_JOIN,3.5)
+    x0,y0,x1,y1=p.bounds
+    w,h=x1-x0,y1-y0
+    # Keep the gap broad on long stems but reduce it inside compound finals.
+    step=min(46., 29.+h*.04, 38.+w*.018)
+    dx=step
+    dy=step*.919
+    edge.stroke(min(32,h*.08),po.LineCap.BUTT_CAP,po.LineJoin.MITER_JOIN,3.5)
     inner=po.op(p,edge,po.PathOp.DIFFERENCE)
     if len(list(p.contours))==len(list(inner.contours)):p=inner
-    at=lambda i:shift(p,i*16.9,-i*15.8)
+    x,y,r,b=p.bounds
+    # Fit the stack within the space of the component, not the whole syllable.
+    sx=min(1,(w+22)/(r-x+2*dx))
+    sy=min(1,(h+18)/(b-y+2*dy))
+    at=lambda i:shift(p,i*dx,-i*dy)
     parts=[p]
     for i in (0,1):
-        cut=po.op(at(i+1),at(i+.565),po.PathOp.DIFFERENCE)
+        cut=po.op(at(i+1),at(i+.57),po.PathOp.DIFFERENCE)
         parts.append(po.op(cut,p,po.PathOp.DIFFERENCE))
-    return [q.transform(1,0,0,-1,65,TOP-16) for q in parts]
+    tx=82+(x0+x1)*.5-((x+r)*.5+dx)*sx
+    ty=TOP-(y0+y1)*.5+((y+b)*.5-dy)*sy
+    return [q.transform(sx,0,0,-sy,tx,ty) for q in parts]
+
 def pleat(p):
     results=[]
+    # Preserve block advances and the optical centre across all three faces.
+    width, height, tilt = 1.04, .90, .09
+    tx = ADV/2 - 500*width + 520*tilt
+    ty = TOP - 520*(1-height)
     for i in range(-1,7):
-        a=416+54*i if i>=0 else -200
-        b=416+54*(i+1) if i<6 else 1300
+        a=366.0+54*i if i>=0 else -200
+        b=366.0+54*(i+1) if i<6 else 1300
         if a>=p.bounds[3] or b<=p.bounds[1]:continue
         q=po.op(p,rect(-200,a,1450,b-a),po.PathOp.INTERSECTION)
         if not q.verbs:continue
         m=n=t=d=0
         if 0<=i<6:
             weight=sin(pi*(i+.5)/6)
-            m=-36*weight*1.55/54;n=36*weight-m*a
+            m=-38.0*weight*1.55/54;n=38.0*weight-m*a
             # Compress each band a little, creating six crisp paper edges.
-            t=10.6*(.73+.27*weight)/54;d=-t*(a+27)
-        results.append(q.transform(1,0,m-.128,-1+t,82+.128*530+n,TOP+d))
+            t=15*(.73+.27*weight)/54;d=-t*(a+27)
+        results.append(q.transform(width,0,m-tilt,height*(-1+t),tx+n,ty+height*d))
     return results
+
 def encode(style,p):
     pen=T2CharStringPen(None,None)
     for part in {'Layers':layers,'Pleat':pleat,'Ripple':wave_path}[style](p):
