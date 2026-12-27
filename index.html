@@ -1,72 +1,144 @@
-<!doctype html><html lang="ko">
-<!-- Seoul Display Type | SIL Open Font License 1.1 | See OFL.txt --><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>서울 글꼴 3종 · 한글 미리보기</title>
-<style>
-@font-face{font-family:seoul0;src:url("web/SeoulRipple-Regular.woff2") format("woff2");font-display:swap}
-@font-face{font-family:seoul1;src:url("web/SeoulLayers-Regular.woff2") format("woff2");font-display:swap}
-@font-face{font-family:seoul2;src:url("web/SeoulPleat-Regular.woff2") format("woff2");font-display:swap}
-:root{--bg:#f7f6f1;--ink:#15161b;--muted:#545861;--brand:#263bda;--line:#1a1f273d;--size:142px;--spacing:0em;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
-:root[data-theme=blue]{--bg:#233bd4;--ink:white;--brand:#d7fa7b;--muted:#e5e9ff;--line:#ffffff65}
-:root[data-theme=dark]{--bg:#131416;--ink:#f7f6f1;--brand:#d4f772;--muted:#b9c0cd;--line:#ecf0fe60}
-*{box-sizing:border-box}body{margin:auto;max-width:1680px;padding:0 clamp(22px,4.6vw,76px)}h1,h2,p{margin:0}h1{font-size:clamp(22px,2.35vw,34px);letter-spacing:-.052em}
-header,aside,footer,.row,.line,.settings,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-header{border-bottom:2px solid;padding:24px 0}header svg{width:58px;color:var(--brand)}
-.tag,.num,.version,output{font:500 13px/1.25 Menlo,Consolas,monospace;letter-spacing:-.03em}
-.version{color:var(--muted)}.row{justify-content:flex-start}button,select,input,a{font:inherit;color:inherit}
-button,a,select{cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--brand);text-underline-offset:4px}button,select{background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 14px;font-size:15px;font-weight:600}
-button:hover,select:hover{border-color:var(--brand);color:var(--brand)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
-nav{gap:9px}nav button{width:24px;height:24px;border-radius:50%;border:1px solid #80808070;padding:0}
-nav button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ink)}
-main{padding-top:28px}.editor{border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;justify-content:space-between;padding:8px 15px;gap:18px}
-.editor:focus-within{border-color:var(--brand)}.editor input{width:100%;min-width:0;outline:none;padding:9px 0;font-size:clamp(20px,2vw,28px);font-weight:600;background:none;border:none;letter-spacing:-.04em}
-.editor label{white-space:nowrap;font-size:15px;font-weight:600;color:var(--brand)}.editor button{font-size:15px;white-space:nowrap;border:0;color:var(--muted);padding-right:0}
-.settings{padding:17px 0 24px;gap:22px}.settings label{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}.settings input{accent-color:var(--brand);width:clamp(90px,12vw,185px)}
-output{min-width:51px;color:var(--brand)}.tools{gap:20px}.tools select{padding-right:28px;max-width:220px}
-.note{font-size:15px;color:var(--brand);padding-bottom:18px;overflow-wrap:anywhere}
-article{border-top:1px solid var(--line);padding:18px 0 8px}article:first-child{border-top:2px solid}
-h2{font-size:21px;letter-spacing:-.045em;line-height:1.2}h2 span{font-size:16px;font-weight:500;letter-spacing:-.02em;color:var(--muted);margin-left:8px}
-.num{color:var(--brand)}.txt{font-size:var(--size);font-weight:normal;letter-spacing:var(--spacing);line-height:1.19;overflow-wrap:anywhere;word-break:keep-all;white-space:pre-wrap;padding:.08em 0 .03em;margin:0;user-select:text;text-rendering:optimizeLegibility}
-article:first-child .txt{color:var(--brand)}.get{font-size:14px;text-decoration:none;font-weight:600;white-space:nowrap}
-details{border-top:2px solid;padding:20px 0 25px}details summary{cursor:pointer;font-size:18px;font-weight:700}details p{font-size:16px;color:var(--muted);max-width:850px;margin:12px 0}
-footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:24px 0 40px}
-@media(max-width:750px){body{padding:0 19px}header{padding:18px 0}header svg{width:39px}header .row{gap:10px}.version{display:none}nav button{width:22px;height:22px}
-main{padding-top:19px}.editor{padding:6px 11px;gap:10px}.editor label{display:none}.editor input{font-size:19px}.settings{gap:12px;padding:14px 0}.tools{justify-content:space-between;width:100%;gap:10px}.settings label{flex:auto;font-size:14px;gap:6px}.settings input{margin:0;min-width:46px;width:100%;flex:1}
-output{min-width:36px;font-size:12px}.tools:last-child{justify-content:flex-start}.tools select,.tools button{font-size:14px;padding:5px 9px}.line .row{gap:8px}.line{gap:6px}h2{font-size:17px}h2 span{font-size:13px;margin-left:4px}.tag,.num{font-size:12px}
-article{padding:16px 0 12px}.txt{padding:.23em 0 .07em}.get{font-size:13px}details summary{font-size:16px}
-}
-@media(max-width:390px){.line .num{display:none}.settings .tools:first-child{display:grid;grid-template-columns:1fr 1fr;gap:7px}h2 span{font-size:12px}.get{font-size:12px}}
-</style></head><body>
-<header><div class="row"><svg viewBox="0 0 90 53" fill="none" stroke="currentColor" stroke-width="6.5" aria-hidden="true"><path id="wave" transform="translate(2 5)" d="M0 12 Q10.75 -3 21.5 5 T43 5 T64.5 5 T86 5"/><use href="#wave" y="15"/><use href="#wave" y="30"/></svg><h1>서울 글꼴 3종</h1></div>
-<div class="row"><span class="version">HANGUL 11,172 &nbsp; / &nbsp; 2.000 BETA</span>
-<nav aria-label="배경색"><button aria-label="밝은 배경" title="밝은 배경" style="background:#f7f6f1" data-t="light" aria-pressed="true"></button><button aria-label="파란 배경" title="파란 배경" style="background:#233bd4" data-t="blue" aria-pressed="false"></button><button aria-label="어두운 배경" title="어두운 배경" style="background:#15161b" data-t="dark" aria-pressed="false"></button></nav></div></header>
-<main><div class="editor"><label for="phrase">문구 입력</label><input id="phrase" aria-label="시험할 글자 입력" value="한강에 비친 서울" placeholder="여기에 문구를 입력하세요" maxlength="200" spellcheck="false" autocomplete="off"><button id="clear">지우기</button></div>
-<div class="settings"><div class="tools"><label>크기<input id="size" type="range" min="24" max="230" value="142"><output id="sz" for="size"></output></label><label>자간<input id="spacing" type="range" min="-5" max="20" value="0"><output id="gap" for="spacing"></output></label></div>
-<div class="tools"><select id="samples" aria-label="시험 문구 선택"><option value="">예시 문구</option><option>한강에 비친 서울</option><option>산뜻하게 걷는 봄길</option><option>닭과 꽃, 값진 삶</option><option>뾰족한 쐐기와 휘파람</option><option>쀍 똠 뷁 쨍 흙 힣</option><option>ㅋㅋㅋ ㅎㅎ ㅠㅠ ♡</option><option>Seoul 밤 2026!</option><option>서울물결 서울겹선 서울접힘</option><option>₩12,000 → 50%</option></select><button id="reset">초기화</button></div></div>
-<p class="note" role="status" hidden id="warning"></p><div id="specimens"><article><div class="line"><div class="row"><span class="num">01</span><h2>서울물결 <span>Seoul Ripple</span></h2></div><a class="get" download="SeoulRipple-Regular.otf" href="fonts/SeoulRipple-Regular.otf" aria-label="서울물결 OTF 저장">OTF 저장 ↓</a></div><p class="txt" style="font-family:seoul0,sans-serif"></p></article><article><div class="line"><div class="row"><span class="num">02</span><h2>서울겹선 <span>Seoul Layers</span></h2></div><a class="get" download="SeoulLayers-Regular.otf" href="fonts/SeoulLayers-Regular.otf" aria-label="서울겹선 OTF 저장">OTF 저장 ↓</a></div><p class="txt" style="font-family:seoul1,sans-serif"></p></article><article><div class="line"><div class="row"><span class="num">03</span><h2>서울접힘 <span>Seoul Pleat</span></h2></div><a class="get" download="SeoulPleat-Regular.otf" href="fonts/SeoulPleat-Regular.otf" aria-label="서울접힘 OTF 저장">OTF 저장 ↓</a></div><p class="txt" style="font-family:seoul2,sans-serif"></p></article></div>
-<details><summary>지원 문자와 사용 팁</summary>
-<p>가부터 힣까지 현대 한글 11,172자와 호환 자모 51자, 조합용 현대 자모 67자를 지원합니다. 영문 A–Z, a–z, 숫자, 원화 기호, 기본 문장부호, 괄호와 도형 기호도 쓸 수 있어요. 옛한글 조합, 한자, 이모지는 지원 범위 밖입니다.</p>
-<p>화면의 작은 글씨에서는 물결이나 겹선이 흐려질 수 있어요. 큰 제목에 쓰고 인쇄 또는 영상 파일을 실제 사용할 크기로 확인해 보세요. 서울겹선은 160px 이상에서 가는 선이 잘 드러납니다.</p>
-<p>이전 서울 글꼴과 이름이 같아요. 설치할 때는 1.x 버전을 먼저 비활성화하고 앱을 다시 여세요. 기존 문서의 한글 모양과 줄바꿈이 바뀔 수 있습니다.</p></details></main>
-<footer><span><a href="https://github.com/WEB-0/seoul-display-type" rel="noreferrer">SEOUL DISPLAY TYPE</a> &nbsp; · &nbsp; 독립 제작 글꼴</span><span><a href="OFL.txt">SIL Open Font License 1.1</a></span></footer>
-<script>
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],root=document.documentElement;
-const extra=new Set(Array.from(" !\"#$%&'()*+,-./0123456789:;\u003c=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u00a0\u00a3\u00a5\u00a9\u00ae\u00b7\u00d7\u00f7\u1100\u1101\u1102\u1103\u1104\u1105\u1106\u1107\u1108\u1109\u110a\u110b\u110c\u110d\u110e\u110f\u1110\u1111\u1112\u115f\u1160\u1161\u1162\u1163\u1164\u1165\u1166\u1167\u1168\u1169\u116a\u116b\u116c\u116d\u116e\u116f\u1170\u1171\u1172\u1173\u1174\u1175\u11a8\u11a9\u11aa\u11ab\u11ac\u11ad\u11ae\u11af\u11b0\u11b1\u11b2\u11b3\u11b4\u11b5\u11b6\u11b7\u11b8\u11b9\u11ba\u11bb\u11bc\u11bd\u11be\u11bf\u11c0\u11c1\u11c2\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2025\u2026\u203b\u20a9\u20ac\u2122\u2190\u2191\u2192\u2193\u2212\u25a0\u25a1\u25b2\u25b3\u25bc\u25bd\u25cb\u25cf\u2605\u2606\u2661\u2665\u3000\u3001\u3002\u3008\u3009\u300a\u300b\u300c\u300d\u300e\u300f\u3010\u3011\u301c\u3131\u3132\u3133\u3134\u3135\u3136\u3137\u3138\u3139\u313a\u313b\u313c\u313d\u313e\u313f\u3140\u3141\u3142\u3143\u3144\u3145\u3146\u3147\u3148\u3149\u314a\u314b\u314c\u314d\u314e\u314f\u3150\u3151\u3152\u3153\u3154\u3155\u3156\u3157\u3158\u3159\u315a\u315b\u315c\u315d\u315e\u315f\u3160\u3161\u3162\u3163\u3164\u318d\uff5e\uffe6"));
-const names=['서울물결','서울겹선','서울접힘'];
-const text=$('#phrase'),size=$('#size'),spacing=$('#spacing'),samples=$('#samples'),warn=$('#warning');
-const initSize=()=>Math.round(Math.max(36,Math.min(168,(document.body.clientWidth-2*parseFloat(getComputedStyle(document.body).paddingLeft))/7.33)));
-function render(){
- const t=text.value.normalize('NFC');all('.txt').forEach((e,i)=>e.textContent=t||names[i]);
- root.style.setProperty('--size',size.value+'px');root.style.setProperty('--spacing',Number(spacing.value)/100+'em');
- $('#sz').textContent=size.value+'px';$('#gap').textContent=spacing.value+'%';
- let bad=[...new Set(Array.from(t).filter(c=>!((c>='가'&&c<='힣')||extra.has(c))))];
- warn.hidden=!bad.length;warn.textContent=bad.length?'다른 글꼴로 표시될 수 있는 문자  '+bad.join('  '):'';
-}
-function theme(v){root.dataset.theme=v;all('nav button').forEach(e=>e.setAttribute('aria-pressed',String(v===e.dataset.t)))}
-all('nav button').forEach(e=>e.onclick=()=>theme(e.dataset.t));text.oninput=()=>{samples.value='';render()};
-text.addEventListener('compositionend',render);size.oninput=spacing.oninput=render;
-samples.onchange=()=>{if(samples.value){text.value=samples.value;render()}};
-$('#clear').onclick=()=>{text.value='';samples.value='';render();text.focus()};
-$('#reset').onclick=()=>{size.value=initSize();spacing.value=0;text.value='한강에 비친 서울';samples.value='';theme('light');render()};
-size.value=initSize();render();document.fonts.ready.then(()=>{if([...document.fonts].some(f=>f.status==='error')){warn.hidden=false;warn.textContent='글꼴을 불러오지 못했습니다. 압축을 풀고 파일 구성을 확인해 주세요.'}})
-</script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="서울물결, 서울겹선, 서울접힘을 내 문구로 비교하고 무료로 내려받으세요. 현대 한글 11,172자를 지원하는 독립 제작 제목용 글꼴 3종입니다.">
+  <meta name="referrer" content="no-referrer">
+  <title>서울 글꼴 — 서울물결 · 서울겹선 · 서울접힘</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://web-0.github.io/seoul-display-type/">
+  <meta property="og:title" content="서울 글꼴 | Seoul Display Type">
+  <meta property="og:description" content="내 문구로 서울물결 · 서울겹선 · 서울접힘을 비교하고 무료로 다운로드하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://web-0.github.io/seoul-display-type/specimen.png">
+  <meta property="og:url" content="https://web-0.github.io/seoul-display-type/">
+  <link rel="preload" href="web/SeoulRipple-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="web/SeoulLayers-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="web/SeoulPleat-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m15.5 5 3.5 3.5M4 16.5 17 3.6a2.46 2.46 0 0 1 3.5 3.46L7.5 20 3 21l1-4.5Z"/></symbol>
+    <symbol id="shuffle-icon" viewBox="0 0 24 24"><path d="M3 6h2c6 0 6 12 13 12h3m-3.5-3.5L21 18l-3.5 3.5M3 18h2c2.1 0 3.4-1.4 4.6-3.1M14.4 9.2C15.6 7.4 16.6 6 19 6h2m-3.5-3.5L21 6l-3.5 3.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M3.8 10a8.35 8.35 0 1 1 .9 6M3.8 4.8v5.4h5.4"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+    <symbol id="waves" viewBox="0 0 62 44"><path d="M2 13C13 13 13 4 24 4S37 13 46 13 54 6 60 5M2 26C13 26 13 17 24 17S37 26 46 26 54 19 60 18M2 39C13 39 13 30 24 30S37 39 46 39 54 32 60 31"/></symbol>
+    <symbol id="align-l" viewBox="0 0 24 24"><path d="M3 5h18M3 10h12M3 15h18M3 20h12"/></symbol>
+    <symbol id="align-c" viewBox="0 0 24 24"><path d="M3 5h18M6 10h12M3 15h18M6 20h12"/></symbol>
+    <symbol id="align-r" viewBox="0 0 24 24"><path d="M3 5h18M9 10h12M3 15h18M9 20h12"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap header-inner">
+      <h1><svg aria-hidden="true"><use href="#waves"/></svg>서울 글꼴<span lang="en">Seoul Display Type</span></h1>
+      <nav aria-label="글꼴 메뉴">
+        <button id="about" aria-haspopup="dialog" aria-controls="guide" aria-label="글꼴 안내"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span>글꼴 안내</span></button>
+        <a class="github" href="https://github.com/WEB-0/seoul-display-type" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="bundle" href="https://github.com/WEB-0/seoul-display-type/releases/download/v2.000-beta.1/Seoul-Display-2.000-beta.1.zip" title="OTF와 WOFF2 3종, 견본, 이용 조건이 담긴 ZIP"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>전체 다운로드</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="controls">
+      <div class="wrap">
+        <div class="field">
+          <label for="phrase"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg><span class="sr">세 글꼴로 비교할 문구</span></label>
+          <input type="text" id="phrase" value="한강에 비친 서울" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="문구를 입력하세요" aria-describedby="warning">
+          <button id="clear" aria-label="문구 지우기" title="문구 지우기"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          <button id="shuffle" aria-label="다른 예시 문구 보기" title="다른 예시 문구 보기"><svg class="icon" aria-hidden="true"><use href="#shuffle-icon"/></svg><span>예시 변경</span></button>
+        </div>
+        <div id="warning" role="status"></div>
+        <div class="bar">
+          <div class="adjust">
+            <div class="slider"><label for="size">크기</label><input type="range" min="20" max="220" value="120" id="size"><output for="size" id="sz">120px</output></div>
+            <div class="slider"><label for="spacing">자간</label><input type="range" min="-8" max="24" value="0" id="spacing"><output for="spacing" id="gap">0%</output></div>
+          </div>
+          <div class="tools">
+            <div role="group" class="align" aria-label="글자 정렬">
+              <button aria-pressed="true" aria-label="왼쪽 정렬" title="왼쪽 정렬" data-align="left"><svg class="icon" aria-hidden="true"><use href="#align-l"/></svg></button>
+              <button aria-pressed="false" aria-label="가운데 정렬" title="가운데 정렬" data-align="center"><svg class="icon" aria-hidden="true"><use href="#align-c"/></svg></button>
+              <button aria-pressed="false" aria-label="오른쪽 정렬" title="오른쪽 정렬" data-align="right"><svg class="icon" aria-hidden="true"><use href="#align-r"/></svg></button>
+            </div>
+            <div role="group" class="colors" aria-label="견본 배경색">
+              <span>배경</span>
+              <button data-theme="white" title="흰색 배경" aria-label="흰색 배경" aria-pressed="true"></button>
+              <button data-theme="dark" title="검정 배경" aria-label="검정 배경" aria-pressed="false"></button>
+              <button data-theme="blue" title="파랑 배경" aria-label="파랑 배경" aria-pressed="false"></button>
+              <button data-theme="lemon" title="연노랑 배경" aria-label="연노랑 배경" aria-pressed="false"></button>
+            </div>
+            <button id="reset" title="문구와 설정 초기화"><svg class="icon" aria-hidden="true"><use href="#undo"/></svg>초기화</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript>직접 입력한 문구를 비교하려면 자바스크립트를 켜세요. 아래 파일은 그대로 다운로드할 수 있습니다.</noscript>
+    <div id="font-error" role="alert" class="wrap"></div>
+    <section id="specimens" aria-label="글꼴 비교" data-paper="white">
+      <div class="wrap">
+        <article aria-labelledby="ripple" class="ripple">
+          <div class="identity">
+            <svg class="motif" viewBox="0 0 60 48" aria-hidden="true"><path d="M1 14C9 14 10 5 19 5S31 14 40 14 51 5 59 5M1 28C9 28 10 19 19 19S31 28 40 28 51 19 59 19M1 42C9 42 10 33 19 33S31 42 40 42 51 33 59 33"/></svg>
+            <h2 id="ripple">서울물결<span lang="en">Seoul Ripple</span></h2>
+          </div>
+          <p class="txt">한강에 비친 서울</p>
+          <div class="files">
+            <a href="fonts/SeoulRipple-Regular.otf" download aria-label="서울물결 OTF 다운로드" title="설치용 OTF · 2.6 MB">OTF<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+            <a href="web/SeoulRipple-Regular.woff2" download aria-label="서울물결 WOFF2 다운로드" title="웹용 WOFF2 · 621 KB">WOFF2<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          </div>
+        </article>
+        <article aria-labelledby="layers" class="layers">
+          <div class="identity">
+            <svg class="motif" viewBox="0 0 60 48" aria-hidden="true"><path d="m5 14 25-11 25 11-25 11Z M5 24l25 11 25-11M5 34l25 11 25-11"/></svg>
+            <h2 id="layers">서울겹선<span lang="en">Seoul Layers</span></h2>
+          </div>
+          <p class="txt">한강에 비친 서울</p>
+          <div class="files">
+            <a href="fonts/SeoulLayers-Regular.otf" download aria-label="서울겹선 OTF 다운로드" title="설치용 OTF · 959 KB">OTF<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+            <a href="web/SeoulLayers-Regular.woff2" download aria-label="서울겹선 WOFF2 다운로드" title="웹용 WOFF2 · 250 KB">WOFF2<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          </div>
+        </article>
+        <article aria-labelledby="pleat" class="pleat">
+          <div class="identity">
+            <svg class="motif" viewBox="0 0 60 48" aria-hidden="true"><path d="m3 39 14-30 13 30L44 9l13 30M17 9v30m27-30v30"/></svg>
+            <h2 id="pleat">서울접힘<span lang="en">Seoul Pleat</span></h2>
+          </div>
+          <p class="txt">한강에 비친 서울</p>
+          <div class="files">
+            <a href="fonts/SeoulPleat-Regular.otf" download aria-label="서울접힘 OTF 다운로드" title="설치용 OTF · 732 KB">OTF<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+            <a href="web/SeoulPleat-Regular.woff2" download aria-label="서울접힘 WOFF2 다운로드" title="웹용 WOFF2 · 170 KB">WOFF2<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>현대 한글 11,172자 <i>·</i> 한글 자모 <i>·</i> 영문 <i>·</i> 숫자 <i>·</i> 기호</span>
+      <div><a href="https://github.com/WEB-0/seoul-display-type/releases/tag/v2.000-beta.1" target="_blank" rel="noopener">v2.000 Beta 1</a><a class="mobile-git" href="https://github.com/WEB-0/seoul-display-type" target="_blank" rel="noopener">GitHub</a><a href="OFL.txt" target="_blank" rel="noopener">SIL OFL 1.1<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
+    </div>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-inner">
+      <div class="dialog-top"><h2 id="guide-title">글꼴 안내</h2><form method="dialog"><button aria-label="안내 닫기" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form></div>
+      <p>서울물결, 서울겹선, 서울접힘은 한글과 영문 제목을 위한 독립 제작 글꼴입니다. 서울시와 공식 제휴 관계가 없습니다.</p>
+      <h3>어떤 파일을 받으면 되나요?</h3>
+      <p><b>OTF</b>는 컴퓨터에 설치하는 글꼴입니다. 내려받은 파일을 열어 설치한 뒤 사용 중인 앱을 다시 여세요. 같은 이름의 이전 버전은 먼저 비활성화해 주세요.</p>
+      <p><b>WOFF2</b>는 웹사이트에서 사용하는 압축 글꼴입니다. <a href="https://github.com/WEB-0/seoul-display-type#웹에서-사용하기" target="_blank" rel="noopener">웹폰트 사용 예시</a>를 참고하세요.</p>
+      <p><b>전체 다운로드</b>에는 두 형식의 글꼴 3종과 오프라인 견본, 라이선스가 함께 들어 있어요.</p>
+      <h3>지원 문자와 크기</h3>
+      <p>현대 한글 11,172자, 현대 한글 자모, 영문 A–Z와 a–z, 숫자와 일부 기호를 지원합니다. 한자나 이모지는 다른 글꼴로 보일 수 있습니다.</p>
+      <p>물결과 접힘은 96px, 겹선은 160px 정도로 키워 보세요. 작은 크기에서는 가는 선이 합쳐질 수 있습니다.</p>
+      <h3>이용 조건</h3>
+      <p>개인·상업 작업에 무료로 쓸 수 있습니다. 글꼴 자체의 단독 판매는 금지되며, 수정·재배포 시에는 <a href="OFL.txt" target="_blank" rel="noopener">SIL OFL 1.1 원문</a>과 저작권 표시를 함께 제공하고 동일 라이선스를 유지하세요.</p>
+      <p class="fine">입력한 문구는 이 브라우저에서만 처리합니다. 글자 윤곽과 제작 코드에 생성형 AI를 사용했습니다. <a href="https://github.com/WEB-0/seoul-display-type/issues" target="_blank" rel="noopener">문제 제보</a></p>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 서울 글꼴 3종 · Seoul Display Type
 
-**[세 글꼴 한 번에 다운로드](https://github.com/WEB-0/seoul-display-type/releases/download/v2.000-beta.1/Seoul-Display-2.000-beta.1.zip)** · [릴리스 안내](https://github.com/WEB-0/seoul-display-type/releases/tag/v2.000-beta.1) · [이용 조건](OFL.txt)
+**[웹에서 바로 비교하기](https://web-0.github.io/seoul-display-type/)** · **[세 글꼴 한 번에 다운로드](https://github.com/WEB-0/seoul-display-type/releases/download/v2.000-beta.1/Seoul-Display-2.000-beta.1.zip)** · [릴리스 안내](https://github.com/WEB-0/seoul-display-type/releases/tag/v2.000-beta.1) · [이용 조건](OFL.txt)
 
 **서울물결 · 서울겹선 · 서울접힘**은 현대 한글 11,172자를 지원하는 제목용 글꼴입니다. 한글의 자음과 모음을 받침과 모음 방향에 맞춰 조합하고, 같은 골격에 각기 다른 방식으로 움직임을 더했습니다. 독립 제작한 글꼴로 서울시와 공식 제휴 관계가 없습니다.
 
@@ -14,7 +14,9 @@
 
 ## 써 보기
 
-1. 위 ZIP을 내려받아 압축을 풀고 `index.html`을 브라우저로 여세요. 글꼴 설치 없이 문구와 크기를 바꾸며 비교할 수 있습니다. 같은 폴더에 `web`과 `fonts`를 유지하세요.
+[글꼴 비교 페이지](https://web-0.github.io/seoul-display-type/)에서 문구를 입력하면 세 글꼴에 동시에 반영됩니다. 크기, 자간, 정렬과 배경색을 바꿔 보세요. 입력 내용은 브라우저 안에서만 처리합니다. 각 글꼴 옆에서 설치용 OTF 또는 웹용 WOFF2를 받을 수 있습니다.
+
+1. 오프라인에서 비교하려면 위 ZIP을 내려받아 압축을 풀고 `index.html`을 브라우저로 여세요. 글꼴 설치 없이 문구와 크기를 바꾸며 비교할 수 있습니다. 같은 폴더에 `web`과 `fonts`를 유지하세요.
 2. 데스크톱에서는 `fonts`의 OTF 파일을 설치하고 작업 앱을 다시 여세요. 앱에 따라 한글 또는 영문 이름으로 표시됩니다. 1.x 버전을 사용 중이라면 설치 전에 이전 버전을 비활성화하세요.
 3. 세 글꼴 모두 Regular 한 굵기입니다. 화면에서 물결과 접힘은 96px, 겹선은 160px 전후부터 시험해 보세요. 얇은 선은 이미지 축소나 인쇄 과정에서 합쳐질 수 있습니다.
 
