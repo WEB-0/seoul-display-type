@@ -1,4 +1,5 @@
 # Copyright (c) 2026, The Seoul Display Type Project Authors
+# 글꼴 제작자 KIMKAHYEON
 # SPDX-License-Identifier: OFL-1.1
 """Original modular Hangul skeletons. Coordinates run downwards from the ink top."""
 import math

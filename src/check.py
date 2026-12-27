@@ -1,4 +1,5 @@
 # Copyright (c) 2026, The Seoul Display Type Project Authors
+# 글꼴 제작자 KIMKAHYEON
 # SPDX-License-Identifier: OFL-1.1
 """Check every modern syllable plus mapped jamo in an OTF build."""
 from pathlib import Path
@@ -15,6 +16,13 @@ def check(path):
         r=subprocess.run([ots.OTS_SANITIZE,str(p)],capture_output=True)
         assert not r.returncode,(p,r.stderr[:300])
     f=TTFont(path,checkChecksums=2)
+    for platform, encoding, language, creator in (
+        (3, 1, 0x412, 'KIMKAHYEON'), (1, 3, 23, 'KIMKAHYEON'),
+        (3, 1, 0x409, 'KIMKAHYEON'), (1, 0, 0, 'KIMKAHYEON')
+    ):
+        for key in (8, 9):
+            entry = f['name'].getName(key, platform, encoding, language)
+            assert entry and entry.toUnicode() == creator, (path, key, platform, language)
     assert calcChecksum(path.read_bytes())==0xB1B0AFBA
     for k in f.keys()[1:]:f[k]
     codes=f.getBestCmap()

@@ -193,6 +193,8 @@ h2 span { display: block; margin-top: 4px; color: var(--secondary); font-size: 1
 .files a:focus-visible { outline-color: var(--type); }
 footer { border-top: 1px solid var(--line); }
 .footer-inner { min-height: 64px; color: var(--muted); font-size: 14px; font-weight: 500; }
+.credit { color: var(--ink); }
+.credit b { margin-left: 3px; }
 .footer-inner i { font-style: normal; padding-inline: 3px; }
 .footer-inner div { gap: 22px; }
 .footer-inner a { gap: 2px; min-height: 34px; }
@@ -269,6 +271,11 @@ dialog::backdrop { background: rgb(9 13 35 / 46%); }
   .txt { grid-area: 2 / 1 / 3 / -1; }
   .files a { min-height: 38px; gap: 9px; }
 }
+@media (min-width: 621px) and (max-width: 780px) {
+  .footer-inner { font-size: 13px; }
+  .footer-inner i { padding-inline: 0; }
+  .footer-inner div { gap: 10px; }
+}
 @media (max-width: 620px) {
   .header-inner { min-height: 66px; }
   h1 { font-size: 21px; }
@@ -301,6 +308,7 @@ dialog::backdrop { background: rgb(9 13 35 / 46%); }
   .files a { padding-inline: 10px; gap: 6px; font-size: 12px; }
   .files .icon { width: 16px; height: 16px; }
   .footer-inner { padding: 17px 0 10px; flex-direction: column; font-size: 13px; gap: 5px; }
+  .credit { padding-bottom: 2px; }
   .footer-inner i { padding-inline: 0; }
   .mobile-git { display: inline-flex; }
 }

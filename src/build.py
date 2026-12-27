@@ -1,4 +1,5 @@
 # Copyright (c) 2026, The Seoul Display Type Project Authors
+# 글꼴 제작자 KIMKAHYEON
 # SPDX-License-Identifier: OFL-1.1
 """Build CFF1 fonts with shared outlines for each contextual jamo variant."""
 from hangul import *
@@ -13,6 +14,8 @@ from pathlib import Path
 import sys,json,time,argparse,os
 
 ROOT=Path(__file__).resolve().parent
+CREATOR = 'KIMKAHYEON'
+VERSION = '2.001'
 FACES={'Ripple':'서울물결','Layers':'서울겹선','Pleat':'서울접힘'}
 def build(style,out,notice=None):
     t0=time.time()
@@ -58,14 +61,20 @@ def build(style,out,notice=None):
     fb.setupHorizontalHeader(ascent=1040,descent=-328,lineGap=0,
         advanceWidthMax=max(a for a,b in hmtx.values()),minLeftSideBearing=min(a for w,a in hmtx.values()),
         minRightSideBearing=min(hmtx[k][0]-b[2] for k,b in bb.items()),xMaxExtent=max(b[2] for b in bb.values()))
-    nt=dict(familyName=family,styleName='Regular',uniqueFontIdentifier='2.000;NONE;'+ps,fullName=family+' Regular',psName=ps,version='Version 2.000; Beta 1',typographicFamily=family,typographicSubfamily='Regular',description='Korean and Latin display type. All 11,172 modern Hangul syllables and modern jamo.')
+    nt=dict(familyName=family,styleName='Regular',uniqueFontIdentifier=VERSION+';NONE;'+ps,fullName=family+' Regular',psName=ps,version=f'Version {VERSION}; Beta 2',typographicFamily=family,typographicSubfamily='Regular',description='Korean and Latin display type. All 11,172 modern Hangul syllables and modern jamo.')
     if notice:
-        nt.update(copyright=notice,manufacturer='The Seoul Display Type Project Authors',vendorURL='https://github.com/WEB-0/seoul-display-type',licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1. See https://openfontlicense.org',licenseInfoURL='https://openfontlicense.org/')
+        nt.update(copyright=notice+' | Designed by '+CREATOR,
+                  manufacturer=CREATOR, designer=CREATOR,
+                  vendorURL='https://github.com/WEB-0/seoul-display-type',licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1. See https://openfontlicense.org',licenseInfoURL='https://openfontlicense.org/')
     fb.setupNameTable(nt)
-    for i,txt in {1:kor,2:'Regular',4:kor,16:kor,17:'Regular',10:'한글과 영문 제목용 글꼴. 현대 한글 11,172자 및 현대 한글 자모를 지원합니다.'}.items():
+    localized = {1:kor,2:'Regular',4:kor,16:kor,17:'Regular',
+                 10:'한글과 영문 제목용 글꼴. 현대 한글 11,172자 및 현대 한글 자모를 지원합니다.'}
+    if notice:
+        localized.update({0:notice+' | 제작자 '+CREATOR, 8:CREATOR, 9:CREATOR})
+    for i,txt in localized.items():
         fb.font['name'].setName(txt,i,3,1,0x412)
         fb.font['name'].setName(txt,i,1,3,23)
-    head=fb.font['head'];head.fontRevision=2.000
+    head=fb.font['head'];head.fontRevision=float(VERSION)
     head.created=head.modified=int(os.environ.get('SOURCE_DATE_EPOCH','1798329600'))+2082844800
     fb.font.recalcTimestamp=False
     box=None
@@ -76,8 +85,8 @@ def build(style,out,notice=None):
       ySubscriptXSize=806,ySubscriptYSize=806,ySubscriptXOffset=0,ySubscriptYOffset=157,
       sTypoAscender=1040,sTypoDescender=-328,sTypoLineGap=0,usWinAscent=1088,usWinDescent=384,sxHeight=600,sCapHeight=820,usWeightClass=400,fsType=0,fsSelection=0xc0,achVendID='NONE',ulCodePageRange1=(1<<19)|(1<<21)|1,ulCodePageRange2=0)
     fb.setupPost(underlinePosition=-206,underlineThickness=74)
-    meta=dict(FullName=family+' Regular',FamilyName=family,Weight='Regular',version='2.000',FontBBox=list(box))
-    if notice:meta['Notice']=notice
+    meta=dict(FullName=family+' Regular',FamilyName=family,Weight='Regular',version=VERSION,FontBBox=list(box))
+    if notice:meta['Notice']=nt['copyright']
     fb.setupCFF(ps,meta,chars,dict(defaultWidthX=0,nominalWidthX=0))
     cff=fb.font['CFF '].cff
     for part in subrs:
