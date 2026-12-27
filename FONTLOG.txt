@@ -1,0 +1,15 @@
+Seoul Display Type | 서울물결 · 서울겹선 · 서울접힘
+Copyright (c) 2026, The Seoul Display Type Project Authors
+SIL Open Font License 1.1    https://openfontlicense.org/
+
+Project    https://github.com/WEB-0/seoul-display-type
+
+2.000 Beta 1
+• 영문 중심의 시안에서 사용한 글꼴 이름과 영문 자간을 유지했습니다.
+• 이름용 한글 8자를 새 조합 체계로 다시 그려 현대 한글 11,172자에 맞췄습니다.
+• 모음 방향과 받침에 따라 다른 폭과 높이의 초성·중성·종성을 사용합니다.
+• 현대 한글 자모, 일부 문장부호, 도형을 보강했습니다.
+• CFF 하위 루틴으로 반복 윤곽을 공유하며 OTF와 WOFF2를 제공합니다.
+• 화면에서 세 서체를 한 번에 비교할 수 있도록 웹 견본을 추가했습니다.
+
+골격과 윤곽을 제작하는 과정에 생성형 AI를 사용했습니다. 외부 폰트 파일을 기반으로 변환하지 않았습니다. 제3자 빌드 도구에는 해당 도구의 라이선스가 적용됩니다.
